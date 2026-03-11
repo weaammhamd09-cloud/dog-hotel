@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوفينغ هومز - العناية والتدليل</title>
+  <link rel="stylesheet" href="ستايل.css">
+  <style>
+    /* التنسيق لضمان ترتيب الصورة تحت النص أو بجانبه بشكل صحيح */
+    .section-box {
+      display: flex;
+      flex-direction: row; /* النص والصورة بجانب بعضهما */
+      align-items: center;
+      gap: 30px;
+      padding: 30px;
+      border: 1px solid #eee;
+      border-radius: 20px;
+      margin-bottom: 30px;
+      transition: 0.4s ease;
+      background: #fff;
+    }
+
+    /* لجعل الصورة تظهر تحت النص في الشاشات الصغيرة */
+    @media (max-width: 768px) {
+      .section-box {
+        flex-direction: column; 
+        text-align: center;
+      }
+    }
+
+    .facility-img {
+      width: 100%;
+      max-width: 300px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .text-block { flex: 2; }
+    .img-container { flex: 1; text-align: center; }
+  </style>
+</head>
+
+<body>
+ <body>
+  <body>
+  <header>
+    <div class="header-container">
+      <div class="logo-box">
+        <a href="index.html">
+          <img src="شعار الموقع.png" alt="شعار الموقع" class="logo" id="main-logo" onmouseover="rotateLogo(this)" onmouseout="stopLogo(this)">
+        </a>
+      </div>
+      <h1 class="site-title" id="site-title">فندق الكلاب لوفينغ هومز</h1>
+    </div>
+  </header>
+
+ <nav>
+  <a href="الصفحة الرئيسية.html">الصفحة الرئيسية</a>
+  <a href="الغرف والإقامة.html">الغرف والإقامة</a>
+  <a href="لمرافق الداخلية.html">المرافق الداخلية</a>
+  <a href="العناية بالكلاب.html">العناية بالكلاب</a>
+  <a href="الانشطة الخارجية.html">الأنشطة الخارجية</a>
+  <a href="الحزم المتوفرة.html">الحزم المتوفرة</a>
+  <a href="احجز الان.html">احجز الان</a>
+  <a href="اتصل بنا.html">اتصل بنا</a>
+</nav>
+
+
+  <div class="page-heading">
+    <h2>خدمات السبا والنظافة لصديقك الأوفى</h2>
+  </div>
+
+  <div class="zoom-buttons">
+    <button onclick="document.body.style.zoom='120%'">تكبير +</button>
+    <button onclick="document.body.style.zoom='100%'">الطبيعي</button>
+    <button class="read-btn" onclick="startReading()">🔊 اسمع الخدمات</button>
+    <button class="stop-btn" onclick="stopReading()">🛑 إيقاف</button>
+  </div>
+
+  <div class="content-wrapper" id="main-content">
+
+    <div class="section-box" onmouseover="highlightBox(this)" onmouseout="resetBox(this)">
+      <div class="text-block">
+        <h2>🛁 الاستحمام والحلاقة الاحترافية</h2>
+        <p>تجربة تنظيف عميقة باستخدام أفضل أنواع الشامبو الطبيعية المناسبة لنوع فراء كلبك.</p>
+        <ul>
+          <li><strong>قص وتصفيف:</strong> موديلات مريحة وعصرية.</li>
+          <li><strong>تقليم الأظافر:</strong> عناية فائقة لسلامة الكلب.</li>
+        </ul>
+      </div>
+      <div class="img-container">
+        <img src="حلاقة_كلاب.jpg.png" alt="حلاقة" class="facility-img">
+      </div>
+    </div>
+
+    <div class="section-box" onmouseover="highlightBox(this)" onmouseout="resetBox(this)">
+      <div class="text-block">
+        <h2>✨ جلسات السبا والاسترخاء</h2>
+        <p>لأن راحة الكلب النفسية تهمنا، نوفر جلسات تدليك تساعد على تقليل التوتر.</p>
+        <ul>
+          <li><strong>مساج علاجي:</strong> لتقوية المفاصل والعضلات.</li>
+          <li><strong>علاج عطري:</strong> لتهدئة الأعصاب والنوم بعمق.</li>
+        </ul>
+      </div>
+      <div class="img-container">
+        <img src="سبا_كلاب.jpg.png" alt="سبا" class="facility-img">
+      </div>
+    </div>
+
+    <div class="section-box" onmouseover="highlightBox(this)" onmouseout="resetBox(this)">
+      <div class="text-block">
+        <h2>🩺 المتابعة الصحية والوقائية</h2>
+        <p>فحص دوري سريع للتأكد من أن أليفك في أحسن حالاته خلال الإقامة.</p>
+        <ul>
+          <li>فحص يومي للنشاط والشهية.</li>
+          <li>بيئة معقمة بالكامل للحماية من العدوى.</li>
+        </ul>
+      </div>
+      <div class="img-container">
+        <img src="فحص_بيطري.jpg.png" alt="فحص" class="facility-img">
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function highlightBox(x) { 
+      x.style.borderColor = "#4f8fb3"; 
+      x.style.boxShadow = "0 10px 30px rgba(0,0,0,0.1)";
+      x.style.transform = "translateY(-5px)";
+    }
+    function resetBox(x) { 
+      x.style.borderColor = "#eee"; 
+      x.style.boxShadow = "none";
+      x.style.transform = "translateY(0)";
+    }
+    function startReading() {
+      window.speechSynthesis.cancel();
+      const content = document.getElementById("main-content").innerText;
+      let utterance = new SpeechSynthesisUtterance(content);
+      utterance.lang = "ar-SA";
+      window.speechSynthesis.speak(utterance);
+    }
+    function stopReading() { window.speechSynthesis.cancel(); }
+  </script>
+</body>
+</html>
+
+  <footer>
+  <p>جميع الحقوق محفوظة لوفينغ هومز © 2026</p>
+  <div class="social-icons">
+    <a href="https://www.tiktok.com" target="_blank">
+      <img src="تيك توك.jpeg" alt="Tiktok">
+    </a>
+
+    <a href="https://www.instagram.com" target="_blank">
+      <img src="انستا.jpeg" alt="Instagram">
+    </a>
+
+    <a href="https://www.facebook.com" target="_blank">
+      <img src="فيس.jpeg" alt="Facebook">
+    </a>
+  </div>
+</footer>

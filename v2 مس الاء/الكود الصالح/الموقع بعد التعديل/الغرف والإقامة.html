@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوفينغ هومز - الغرف والإقامة</title>
+  <link rel="stylesheet" href="ستايل.css">
+  <style>
+    /* إضافة تنسيقات إضافية لضمان عمل حركات الماوس بشكل احترافي */
+    .section-box {
+      border: 2px solid #eee;
+      transition: all 0.4s ease; /* سلاسة الحركة */
+      cursor: pointer;
+      background-color: #ffffff;
+      margin-bottom: 30px;
+      border-radius: 20px;
+    }
+
+    .side-img {
+      transition: transform 0.4s ease; /* سلاسة تكبير الصورة */
+    }
+  </style>
+</head>
+
+<body>
+  <body>
+  <header>
+    <div class="header-container">
+      <div class="logo-box">
+        <a href="index.html">
+          <img src="شعار الموقع.png" alt="شعار الموقع" class="logo" id="main-logo" onmouseover="rotateLogo(this)" onmouseout="stopLogo(this)">
+        </a>
+      </div>
+      <h1 class="site-title" id="site-title">فندق الكلاب لوفينغ هومز</h1>
+    </div>
+  </header>
+ 
+  <nav>
+  <a href="الصفحة الرئيسية.html">الصفحة الرئيسية</a>
+  <a href="الغرف والإقامة.html">الغرف والإقامة</a>
+  <a href="لمرافق الداخلية.html">المرافق الداخلية</a>
+  <a href="العناية بالكلاب.html">العناية بالكلاب</a>
+  <a href="الانشطة الخارجية.html">الأنشطة الخارجية</a>
+  <a href="الحزم المتوفرة.html">الحزم المتوفرة</a>
+  <a href="احجز الان.html">احجز الان</a>
+  <a href="اتصل بنا.html">اتصل بنا</a>
+</nav>
+
+  
+  <div class="page-heading">
+    <h2 id="welcome-msg">أين سيقيم صديقك الأوفى؟ استعرض خياراتنا</h2>
+  </div>
+
+  <div class="zoom-buttons">
+    <button onclick="document.body.style.zoom='120%'">تكبير الخط</button>
+    <button onclick="document.body.style.zoom='100%'">الحجم الطبيعي</button>
+    <button class="read-btn" onclick="startReading()">🔊 قراءة وصف الغرف</button>
+    <button class="stop-btn" onclick="stopReading()">🛑 إيقاف</button>
+  </div>
+
+  <div class="content-wrapper" id="main-content">
+    
+    <div class="section-box" onmouseover="highlightBox(this)" onmouseout="resetBox(this)">
+      <h2>👑 الجناح الملكي (Royal Suite)</h2>
+      <div class="flex-content">
+        <div class="text-block">
+          <p>
+            الجناح الملكي هو قمة الفخامة في "لوفينغ هومز"، مخصص للكلاب التي تعشق المساحات الواسعة والخصوصية المطلقة. يتميز بتصميم يحاكي غرف المنازل الراقية لتقليل شعور الكلب بالاغتراب.
+          </p>
+          <ul>
+            <li><strong>الراحة الفائقة:</strong> سرير طبي بمواصفات فندقية يضمن راحة المفاصل والظهر.</li>
+            <li><strong>التكنولوجيا والترفيه:</strong> شاشة LED تعرض محتوى مخصصاً لتهدئة الكلاب وكاميرا بث مباشر للمالك.</li>
+            <li><strong>بيئة مثالية:</strong> نظام تدفئة تحت الأرضية وتحكم مناخي دقيق لكل جناح على حدة.</li>
+          </ul>
+        </div>
+        <img src="royal_room.jpg.png" alt="الجناح الملكي" class="side-img" style="width: 350px; border-radius: 15px;"
+             onmouseover="zoomImg(this)" onmouseout="resetImg(this)">
+      </div>
+    </div>
+
+    <div class="section-box" onmouseover="highlightBox(this)" onmouseout="resetBox(this)">
+      <h2>🏠 الغرفة الكلاسيكية (Classic Room)</h2>
+      <div class="flex-content">
+        <img src="classic_room.jpg.png" alt="الغرفة الكلاسيكية" class="side-img" style="width: 350px; border-radius: 15px;"
+             onmouseover="zoomImg(this)" onmouseout="resetImg(this)">
+        <div class="text-block">
+          <p>
+            تجمع الغرفة الكلاسيكية بين البساطة والراحة، وهي الخيار الأكثر شعبية للإقامات الطويلة. توفر بيئة هادئة ومعزولة صوتياً تضمن لنزيلنا نوماً عميقاً ومريحاً.
+          </p>
+          <ul>
+            <li><strong>التجهيزات الأساسية:</strong> فراش ناعم ونظام تهوية متجدد باستمرار لضمان النظافة والرائحة الطيبة.</li>
+            <li><strong>العناية اليومية:</strong> خدمة تنظيف الغرفة وتغيير المفارش مرتين يومياً بمواد آمنة تماماً.</li>
+            <li><strong>الاسترخاء:</strong> إضاءة خافتة ليلاً توحي بالسكينة وتساعد على الهدوء.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-box" onmouseover="highlightBox(this)" onmouseout="resetBox(this)">
+      <h2>🐾 أجنحة الرعاية الفائقة (Special Care Units)</h2>
+      <div class="flex-content">
+        <div class="text-block">
+          <p>
+            هذا القسم مخصص للنزلاء الذين يحتاجون إلى انتباه مضاعف، سواء كانوا جراءً في مقتبل العمر أو كلاباً كبيرة السن تتطلب رعاية بيطرية دورية.
+          </p>
+          <p>
+            تقع هذه الأجنحة في منطقة حيوية بالقرب من طاقم الرعاية لضمان المراقبة المستمرة، مع توفير برامج غذائية وعلاجية دقيقة تحت إشراف متخصصين على مدار الساعة.
+          </p>
+          <ul>
+            <li><strong>مراقبة صحية:</strong> فحص دوري للحالة الصحية والنشاط البدني.</li>
+            <li><strong>دعم عاطفي:</strong> جلسات تربيت ولعب فردي لتعزيز الحالة النفسية للنزيل.</li>
+          </ul>
+        </div>
+        <img src="special_care.jpg.png" alt="رعاية خاصة" class="side-img" style="width: 350px; border-radius: 15px;"
+             onmouseover="zoomImg(this)" onmouseout="resetImg(this)">
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+  <p>جميع الحقوق محفوظة لوفينغ هومز © 2026</p>
+  <div class="social-icons">
+    <a href="https://www.tiktok.com" target="_blank">
+      <img src="تيك توك.jpeg" alt="Tiktok">
+    </a>
+
+    <a href="https://www.instagram.com" target="_blank">
+      <img src="انستا.jpeg" alt="Instagram">
+    </a>
+
+    <a href="https://www.facebook.com" target="_blank">
+      <img src="فيس.jpeg" alt="Facebook">
+    </a>
+  </div>
+</footer>
+
+  <script>
+    // 1. تدوير الشعار
+    function rotateLogo(x) { 
+      x.style.transform = "rotate(15deg) scale(1.1)"; 
+    }
+    function stopLogo(x) { 
+      x.style.transform = "rotate(0deg) scale(1)"; 
+    }
+    
+    // 2. تمييز ورفع الصندوق (Section Box)
+    function highlightBox(x) { 
+      x.style.borderColor = "#4f8fb3"; 
+      x.style.boxShadow = "0 15px 35px rgba(31, 63, 91, 0.2)";
+      x.style.transform = "translateY(-10px)"; // يرتفع للأعلى قليلاً
+      x.style.backgroundColor = "#f9fbfd"; // تغيير طفيف في الخلفية
+    }
+    function resetBox(x) { 
+      x.style.borderColor = "#eee"; 
+      x.style.boxShadow = "none";
+      x.style.transform = "translateY(0)";
+      x.style.backgroundColor = "#ffffff";
+    }
+
+    // 3. تكبير الصور الجانبية
+    function zoomImg(x) {
+      x.style.transform = "scale(1.05)";
+    }
+    function resetImg(x) {
+      x.style.transform = "scale(1)";
+    }
+
+    // نظام القراءة الصوتية
+    const synth = window.speechSynthesis;
+    function startReading() {
+      if (synth.speaking) synth.cancel();
+      const content = document.getElementById("main-content").innerText;
+      const utterance = new SpeechSynthesisUtterance(content);
+      utterance.lang = "ar-SA";
+      utterance.rate = 0.9;
+      synth.speak(utterance);
+    }
+    function stopReading() { synth.cancel(); }
+  </script>
+</body>
+</html>

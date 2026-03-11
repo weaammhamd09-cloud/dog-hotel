@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوفينغ هومز - الأنشطة الخارجية</title>
+  <link rel="stylesheet" href="ستايل.css">
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-box">
+        <a href="index.html">
+          <img src="شعار الموقع.png" alt="شعار الموقع" class="logo" id="main-logo" 
+               onmouseover="rotateLogo(this)" onmouseout="stopLogo(this)">
+        </a>
+      </div>
+      <h1 class="site-title">فندق الكلاب لوفينغ هومز</h1>
+    </div>
+  </header>
+
+  <nav>
+  <a href="الصفحة الرئيسية.html">الصفحة الرئيسية</a>
+  <a href="الغرف والإقامة.html">الغرف والإقامة</a>
+  <a href="لمرافق الداخلية.html">المرافق الداخلية</a>
+  <a href="العناية بالكلاب.html">العناية بالكلاب</a>
+  <a href="الانشطة الخارجية.html">الأنشطة الخارجية</a>
+  <a href="الحزم المتوفرة.html">الحزم المتوفرة</a>
+  <a href="احجز الان.html">احجز الان</a>
+  <a href="اتصل بنا.html">اتصل بنا</a>
+</nav>
+
+
+  <div class="page-heading">
+    <h2>الأنشطة الخارجية والترفيه اللامحدود</h2>
+    <p>نؤمن بأن الكلب السعيد هو كلب نشيط يمارس هواياته في الهواء الطلق 🐾</p>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="section-box">
+      <div class="text-block">
+        <h2>🌿 المراعي الخضراء الواسعة</h2>
+        <p>نفتخر في "لوفينغ هومز" بتوفير أكبر مساحات ركض مفتوحة مؤمنة بالكامل. تم تصميم المراعي لتمنح أليفك شعوراً بالحرية المطلقة وسط بيئة طبيعية خالية من القيود.</p>
+        <ul class="features-list">
+          <li>✓ عشب طبيعي معقم دورياً.</li>
+          <li>✓ أسوار أمنية مزدوجة للحماية.</li>
+          <li>✓ جلسات مظللة مجهزة برذاذ ماء.</li>
+        </ul>
+      </div>
+      <div class="img-container">
+        <img src="مراعي_الكلاب.jpg.png" alt="مراعي الكلاب" class="facility-img" 
+             onmouseover="addShape(this)" onmouseout="removeShape(this)">
+      </div>
+    </div>
+
+    <div class="section-box">
+      <div class="text-block">
+        <h2>🌲 رحلات الاستكشاف والمغامرة</h2>
+        <p>نصطحب نُزلاءنا في رحلات استكشافية يومية داخل مسارات الطبيعة المحيطة لتحفيز حاسة الشم وتقليل التوتر.</p>
+        <ul class="features-list">
+          <li>✓ مجموعات صغيرة ومنسجمة.</li>
+          <li>✓ إشراف مباشر من مدربين محترفين.</li>
+          <li>✓ تقارير وصور ترسل للمالك.</li>
+        </ul>
+      </div>
+      <div class="img-container">
+        <img src="مرفق_خارجي.jpg.png" alt="مرفق خارجي" class="facility-img" 
+             onmouseover="addShape(this)" onmouseout="removeShape(this)">
+      </div>
+    </div>
+
+    <div class="section-box">
+      <div class="text-block">
+        <h2>🏃 مسار الرشاقة (Agility Course)</h2>
+        <p>مسار متكامل لاختبار مهارات الرشاقة والسرعة، يحتوي على أدوات تدريب عالمية لتقوية العضلات والذكاء.</p>
+        <ul class="features-list">
+          <li>✓ أنفاق، حواجز قفز، ومنصات توازن.</li>
+          <li>✓ برامج تدريبية مخصصة لجميع المستويات.</li>
+          <li>✓ جوائز تحفيزية عند الإنجاز.</li>
+        </ul>
+      </div>
+      <div class="img-container">
+        <img src="مسار_الرشاقة.png" alt="مسار الرشاقة" class="facility-img" 
+             onmouseover="addShape(this)" onmouseout="removeShape(this)">
+      </div>
+    </div>
+  </div>
+
+  <footer>
+  <p>جميع الحقوق محفوظة لوفينغ هومز © 2026</p>
+  <div class="social-icons">
+    <a href="https://www.tiktok.com" target="_blank">
+      <img src="تيك توك.jpeg" alt="Tiktok">
+    </a>
+
+    <a href="https://www.instagram.com" target="_blank">
+      <img src="انستا.jpeg" alt="Instagram">
+    </a>
+
+    <a href="https://www.facebook.com" target="_blank">
+      <img src="فيس.jpeg" alt="Facebook">
+    </a>
+  </div>
+</footer>
+
+  <script>
+    function addShape(element) { element.classList.add('img-active'); }
+    function removeShape(element) { element.classList.remove('img-active'); }
+    
+    // حركة دوران الشعار
+    function rotateLogo(element) { element.style.transform = "rotate(360deg)"; }
+    function stopLogo(element) { element.style.transform = "rotate(0deg)"; }
+  </script>
+</body>
+</html>

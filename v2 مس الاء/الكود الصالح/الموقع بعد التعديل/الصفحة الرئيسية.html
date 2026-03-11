@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوفينغ هومز - الصفحة الرئيسية</title>
+  <link rel="stylesheet" href="ستايل.css">
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-box">
+        <a href="index.html">
+          <img src="شعار الموقع.png" alt="شعار الموقع" class="logo" id="main-logo" onmouseover="rotateLogo(this)" onmouseout="stopLogo(this)">
+        </a>
+      </div>
+      <h1 class="site-title" id="site-title">فندق الكلاب لوفينغ هومز</h1>
+    </div>
+  </header>
+<nav>
+  <a href="الصفحة الرئيسية.html">الصفحة الرئيسية</a>
+  <a href="الغرف والإقامة.html">الغرف والإقامة</a>
+  <a href="لمرافق الداخلية.html">المرافق الداخلية</a>
+  <a href="العناية بالكلاب.html">العناية بالكلاب</a>
+  <a href="الانشطة الخارجية.html">الأنشطة الخارجية</a>
+  <a href="الحزم المتوفرة.html">الحزم المتوفرة</a>
+  <a href="احجز الان.html">احجز الان</a>
+  <a href="اتصل بنا.html">اتصل بنا</a>
+</nav>
+
+  <div class="page-heading">
+    <h2 id="welcome-msg">مرحباً بكم في بيتنا الثاني</h2>
+  </div>
+
+  <div class="zoom-buttons">
+    <button onclick="document.body.style.zoom='120%'">تكبير +</button>
+    <button onclick="document.body.style.zoom='100%'">الطبيعي</button>
+    <button class="read-btn" onclick="startReading()">🔊 اقرأ المحتوى بالعربي</button>
+    <button class="stop-btn" onclick="stopReading()">🛑 أوقف القراءة</button>
+  </div>
+
+  <div class="hero-section">
+    <img src="كلب1.png" alt="ترحيب لوفينغ هومز" id="hero-img" onmouseover="zoomImg(this)" onmouseout="resetImg(this)">
+  </div>
+
+  <div class="content-wrapper" id="main-content">
+    
+    <div class="section-box" id="long-description" onmouseover="highlightBox(this)" onmouseout="resetBox(this)">
+      <h2>🐾 نبذة تفصيلية عن لوفينغ هومز</h2>
+      <div class="flex-content">
+        <div class="text-block">
+          <p>
+            نحن في لوفينغ هومز نؤمن أن الكلاب ليست مجرد حيوانات أليفة، بل هي أفراد حقيقيون من العائلة يستحقون أفضل رعاية ممكنة. تأسس فندقنا على مبدأ الحب والرعاية الفائقة، حيث نسعى لتوفير بيئة آمنة، نظيفة، ومليئة بالدفء تشعر كلبك وكأنه في منزله تماماً. 
+          </p>
+          <p>
+            يتميز لوفينغ هومز بطاقم عمل متخصص ومحب للحيوانات، يتواجد على مدار الساعة لمراقبة احتياجات أصدقائكم الأوفياء. نحن لا نقدم مجرد مكان للإقامة، بل نوفر برنامجاً متكاملاً يشمل الرعاية الصحية، التغذية السليمة المتوازنة، وجلسات اللعب الجماعية والفردية لتفريغ طاقة الكلب وضمان سعادته النفسية.
+          </p>
+          <p>
+            سواء كنت مسافراً لقضاء عطلة أو منشغلاً في العمل، يمكنك الاطمئنان تماماً لأن كلبك في أيدٍ أمينة. مرافقنا مجهزة بأحدث وسائل الراحة، من غرف مكيفة مخصصة للنوم الهادئ، إلى ساحات لعب واسعة مجهزة بألعاب تفاعلية. نحن نلتزم بأعلى معايير النظافة والتعقيم الدوري لضمان سلامة جميع النزلاء. في لوفينغ هومز، نحن لا نعتني بالكلاب فقط، بل نبني معهم صداقات تدوم طويلاً، ونحرص على أن يغادر كل كلب وهو يتطلع للعودة إلينا مرة أخرى.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+<footer>
+  <p>جميع الحقوق محفوظة لوفينغ هومز © 2026</p>
+  <div class="social-icons">
+    <a href="https://www.tiktok.com" target="_blank">
+      <img src="تيك توك.jpeg" alt="Tiktok">
+    </a>
+
+    <a href="https://www.instagram.com" target="_blank">
+      <img src="انستا.jpeg" alt="Instagram">
+    </a>
+
+    <a href="https://www.facebook.com" target="_blank">
+      <img src="فيس.jpeg" alt="Facebook">
+    </a>
+  </div>
+</footer>
+  <script>
+    function zoomImg(x) { x.style.transform = "scale(1.05)"; x.style.transition = "0.3s"; }
+    function resetImg(x) { x.style.transform = "scale(1)"; }
+    
+    function rotateLogo(x) { x.style.transform = "rotate(15deg) scale(1.1)"; x.style.transition = "0.3s"; }
+    function stopLogo(x) { x.style.transform = "rotate(0deg) scale(1)"; }
+
+    function highlightBox(x) { x.style.backgroundColor = "#fdfdfd"; x.style.boxShadow = "0 5px 20px rgba(0,0,0,0.1)"; x.style.transition = "0.3s"; }
+    function resetBox(x) { x.style.backgroundColor = "transparent"; x.style.boxShadow = "none"; }
+
+    function startReading() {
+      window.speechSynthesis.cancel();
+      const siteTitle = document.getElementById("site-title").innerText;
+      const navText = document.getElementById("main-nav").innerText;
+      const welcome = document.getElementById("welcome-msg").innerText;
+      const bodyText = document.getElementById("long-description").innerText;
+      const fullScript = `${siteTitle}. ${navText}. ${welcome}. ${bodyText}`;
+      const reader = new SpeechSynthesisUtterance(fullScript);
+      reader.lang = "ar-SA";
+      reader.rate = 0.9; 
+      window.speechSynthesis.speak(reader);
+    }
+    function stopReading() { window.speechSynthesis.cancel(); }
+  </script>
+</body>
+</html>

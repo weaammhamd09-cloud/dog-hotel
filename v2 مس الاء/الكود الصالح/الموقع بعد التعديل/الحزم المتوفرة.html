@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوفينغ هومز - كافة الحزم</title>
+  <link rel="stylesheet" href="ستايل.css">
+  <style>
+    /* تحسينات إضافية للأكورديون المدمج */
+    .special-packages-section {
+      margin-top: 50px;
+      padding: 40px 20px;
+      background-color: #f4f7f9;
+      border-radius: 20px;
+    }
+
+    .accordion-item { 
+      background: white; 
+      border: 1px solid #e0e0e0; 
+      border-radius: 15px; 
+      margin-bottom: 15px; 
+      overflow: hidden; 
+    }
+
+    .accordion-header {
+      padding: 20px;
+      cursor: pointer;
+      background: #1f3f5b;
+      color: white;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out;
+      padding: 0 20px;
+    }
+
+    .content-flex {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .video-side video {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+    }
+
+    .active .accordion-content {
+      max-height: 1000px; /* القيمة كافية لظهور المحتوى */
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo-box">
+        <a href="index.html">
+          <img src="شعار الموقع.png" alt="شعار الموقع" class="logo" id="main-logo">
+        </a>
+      </div>
+      <h1 class="site-title">فندق الكلاب لوفينغ هومز</h1>
+    </div>
+  </header>
+
+  <nav>
+  <a href="الصفحة الرئيسية.html">الصفحة الرئيسية</a>
+  <a href="الغرف والإقامة.html">الغرف والإقامة</a>
+  <a href="لمرافق الداخلية.html">المرافق الداخلية</a>
+  <a href="العناية بالكلاب.html">العناية بالكلاب</a>
+  <a href="الانشطة الخارجية.html">الأنشطة الخارجية</a>
+  <a href="الحزم المتوفرة.html">الحزم المتوفرة</a>
+  <a href="احجز الان.html">احجز الان</a>
+  <a href="اتصل بنا.html">اتصل بنا</a>
+</nav>
+
+
+  <div class="control-panel">
+    <button onclick="changeZoom('120%')">🔍 تكبير الخط</button>
+    <button onclick="changeZoom('100%')">⬅️ خط طبيعي</button>
+    <button onclick="startReading()" id="readBtn">🔊 اسمع الحزم</button>
+    <button onclick="stopReading()">🚫 إيقاف</button>
+  </div>
+
+  <div class="page-heading" style="text-align:center; padding: 40px 0; background: #fdfaf5;">
+    <h2 style="color:#1f3f5b; font-size: 2.5rem;">الحزم والخدمات</h2>
+    <p style="color:#777;">اكتشف مجموعتنا الكاملة من خدمات الرعاية</p>
+  </div>
+
+  <div class="packages-container" id="standard-packages">
+    <div class="package-card">
+      <h2>الحزمة المميزة</h2>
+      <img src="كلب يلعب.jpeg.png" onmouseover="this.src='كلب يجري.jpeg.png'" onmouseout="this.src='كلب يلعب.jpeg.png'" alt="Premium">
+      <ul>
+        <li>المشي أربع مرات يومياً</li>
+        <li>أربعة أنشطة تفاعلية مختلفة</li>
+        <li>مساحة عشب خاصة (VIP)</li>
+      </ul>
+      <button class="book-btn">احجز الآن</button>
+    </div>
+
+    <div class="package-card" style="border-color: #ff9800;">
+      <div class="popular-tag">الأكثر طلباً</div>
+      <h2>الحزمة الكلاسيكية</h2>
+      <img src="كلب داخل الفندق.jpeg.png" onmouseover="this.src='كلب يلعب داخل.jpeg.png'" onmouseout="this.src='كلب داخل الفندق.jpeg.png'" alt="Classic">
+      <ul>
+        <li>المشي ثلاث مرات يومياً</li>
+        <li>أنشطة يومية متنوعة</li>
+        <li>جلسة تنظيف مجانية</li>
+      </ul>
+      <button class="book-btn" style="background:#ff9800">احجز الآن</button>
+    </div>
+  </div>
+
+  <div class="special-packages-section">
+    <h2 style="text-align: center; color: #1f3f5b; margin-bottom: 30px;">حزم الرعاية الخاصة</h2>
+    
+    <div class="accordion-container">
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>الكلاب ذات الاحتياجات الخاصة: اهتمام فريد</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <div class="content-flex">
+            <div class="text-side">
+              <p>رعاية فائقة لكبار السن أو الحالات الصحية الخاصة.</p>
+              <ul>
+                <li>✨ متابعة طبية دقيقة.</li>
+                <li>✨ نظام غذائي مخصص.</li>
+              </ul>
+              <button class="book-btn" onclick="location.href='اتصل بنا.html'">استفسر الآن</button>
+            </div>
+            <div class="video-side">
+              <video controls>
+                <source src="فيديو_رعاية_خاصة..mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+  <p>جميع الحقوق محفوظة لوفينغ هومز © 2026</p>
+  <div class="social-icons">
+    <a href="https://www.tiktok.com" target="_blank">
+      <img src="تيك توك.jpeg" alt="Tiktok">
+    </a>
+
+    <a href="https://www.instagram.com" target="_blank">
+      <img src="انستا.jpeg" alt="Instagram">
+    </a>
+
+    <a href="https://www.facebook.com" target="_blank">
+      <img src="فيس.jpeg" alt="Facebook">
+    </a>
+  </div>
+</footer>
+
+  <script>
+    function changeZoom(level) { document.body.style.zoom = level; }
+
+    function toggleAccordion(header) {
+      const item = header.parentElement;
+      item.classList.toggle('active');
+    }
+
+    const synth = window.speechSynthesis;
+    function startReading() {
+      if (synth.speaking) synth.cancel();
+      let textToRead = "يتوفر لدينا عدة حزم. ";
+      document.querySelectorAll(".package-card h2, .accordion-header span:first-child").forEach(el => {
+        textToRead += el.innerText + ". ";
+      });
+      const utterance = new SpeechSynthesisUtterance(textToRead);
+      utterance.lang = "ar-SA";
+      synth.speak(utterance);
+    }
+    function stopReading() { synth.cancel(); }
+  </script>
+</body>
+</html>

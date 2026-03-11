@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوفينغ هومز - حجز الخدمات الشامل</title>
+  <link rel="stylesheet" href="ستايل.css">
+  <style>
+    :root {
+      --primary: #1f3f5b;
+      --secondary: #4f8fb3;
+      --accent: #ff9800;
+      --bg-light: #fdfaf5;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+    }
+
+    .booking-container {
+      max-width: 800px; /* وسعنا الحاوية لتناسب الخيارات الجديدة */
+      margin: 40px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      border-top: 8px solid var(--secondary);
+    }
+
+    .booking-header { text-align: center; margin-bottom: 30px; }
+    .booking-header h2 { color: var(--primary); font-size: 2.2rem; }
+
+    /* تقسيم الفورم لصفوف */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+    .full-width { grid-column: span 2; }
+
+    label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--primary); }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus { border-color: var(--secondary); outline: none; }
+
+    /* تنسيق الخدمات الإضافية (Checkboxes) */
+    .services-checkboxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px dashed var(--secondary);
+    }
+
+    .checkbox-item { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .checkbox-item input { width: auto; cursor: pointer; }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 18px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+    .contact-info { text-align: center; margin-top: 20px; color: var(--primary); font-weight: bold; }
+    
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .full-width { grid-column: span 1; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="logo-box">
+        <a href="index.html">
+          <img src="شعار الموقع.png" alt="شعار الموقع" class="logo">
+        </a>
+      </div>
+      <h1 class="site-title">فندق الكلاب لوفينغ هومز</h1>
+    </div>
+  </header>
+
+  <nav>
+    <a href="الصفحة الرئيسية.html">الصفحة الرئيسية</a>
+    <a href="الغرف والإقامة.html">الغرف والإقامة</a>
+    <a href="لمرافق الداخلية.html">المرافق الداخلية</a>
+    <a href="العناية بالكلاب.html">العناية بالكلاب</a>
+    <a href="الانشطة الخارجية.html">الأنشطة الخارجية</a>
+    <a href="الحزم المتوفرة.html">الحزم المتوفرة</a>
+    <a href="احجز الان.html">احجز الان 🐾</a>
+    <a href="اتصل بنا.html">اتصل بنا</a>
+  </nav>
+
+  <div class="booking-container">
+    <div class="booking-header">
+      <h2>طلب حجز خدمات 🏨</h2>
+      <p>صمم إقامة صديقك الوفى باختيار الغرفة والخدمات المناسبة</p>
+    </div>
+
+    <form id="bookingForm" onsubmit="sendBooking(event)">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>اسم العميل</label>
+          <input type="text" id="customerName" placeholder="أدخل اسمك" required>
+        </div>
+        <div class="form-group">
+          <label>رقم التواصل</label>
+          <input type="tel" id="phoneNumber" placeholder="07XXXXXXXX" required>
+        </div>
+
+        <div class="form-group">
+          <label>نوع الغرفة (الإقامة)</label>
+          <select id="roomType" required>
+            <option value="">-- اختر الغرفة --</option>
+            <option value="جناح ملكي">الجناح الملكي (VIP)</option>
+            <option value="غرفة كلاسيك">غرفة كلاسيك مريحة</option>
+            <option value="غرفة مشتركة">غرفة لعب مشتركة</option>
+            <option value="غرفة رعاية خاصة">غرفة رعاية طبية خاصة</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>نوع الحزمة</label>
+          <select id="packageType" required>
+            <option value="مميزة">الحزمة المميزة</option>
+            <option value="كلاسيكية">الحزمة الكلاسيكية</option>
+            <option value="يوم واحد">حزمة اليوم الواحد</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label>خدمات إضافية (تكتكة دلع أليفك):</label>
+          <div class="services-checkboxes">
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="حمام وشاور"> 🛁 حمام وشاور ملكي</label>
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="قص أظافر"> ✂️ قص أظافر وتنظيف</label>
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="تدريب تعديل سلوك"> 🎓 تدريب وتعديل سلوك</label>
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="وجبة فاخرة إضافية"> 🥩 وجبة بروتين فاخرة</label>
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="توصيل من وإلى المنزل"> 🚗 خدمة التوصيل</label>
+            <label class="checkbox-item"><input type="checkbox" name="extra" value="تصوير فوتوغرافي"> 📸 جلسة تصوير للذكرى</label>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label>عنوان الاستلام وملاحظات خاصة</label>
+          <textarea id="address" rows="3" placeholder="أدخل العنوان وأي ملاحظات تهمنا عن كلبك..." required></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">تأكيد طلب الحجز والخدمات ✅</button>
+    </form>
+
+    <div class="contact-info">
+      للمساعدة الفورية: 0772617103
+    </div>
+  </div>
+
+  <footer>
+  <p>جميع الحقوق محفوظة لوفينغ هومز © 2026</p>
+  <div class="social-icons">
+    <a href="https://www.tiktok.com" target="_blank">
+      <img src="تيك توك.jpeg" alt="Tiktok">
+    </a>
+
+    <a href="https://www.instagram.com" target="_blank">
+      <img src="انستا.jpeg" alt="Instagram">
+    </a>
+
+    <a href="https://www.facebook.com" target="_blank">
+      <img src="فيس.jpeg" alt="Facebook">
+    </a>
+  </div>
+</footer>
+
+  <script>
+    function sendBooking(event) {
+      event.preventDefault();
+      const name = document.getElementById('customerName').value;
+      const room = document.getElementById('roomType').value;
+      
+      alert("ممتاز يا " + name + "! تم استلام طلبك لـ (" + room + ") بنجاح. سنقوم بمراجعة الخدمات المختارة والاتصال بك فوراً.");
+      
+      document.getElementById('bookingForm').reset();
+    }
+  </script>
+
+</body>
+</html>
